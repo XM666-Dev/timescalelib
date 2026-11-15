@@ -16,6 +16,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 
 import java.util.function.Supplier;
 
@@ -28,7 +29,7 @@ public class TimeScaleHandler {
     public static boolean scalePartialTick = false;
 
     @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event) {
+    public static void onClientLogging(ClientPlayerNetworkEvent.LoggingIn event) {
         clientTimer = new ScalableTimer.Client();
     }
 
