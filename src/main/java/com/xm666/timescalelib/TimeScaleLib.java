@@ -20,7 +20,7 @@ public class TimeScaleLib {
     }
 
     public TimeScaleLib(IEventBus eventBus) {
-        eventBus.addListener(TimeScaleHandler::onClientSetup);
+        eventBus.addListener(TimeScaleHandler::onClientLogging);
         eventBus.addListener(TickRateHandler::onClientSetup);
         MinecraftForge.EVENT_BUS.addListener(TimeScaleHandler::onServerStarting);
         MinecraftForge.EVENT_BUS.addListener(TickRateHandler::onServerStarting);
