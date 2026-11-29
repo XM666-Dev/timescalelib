@@ -25,8 +25,7 @@ public class TickDeltaMixin {
 
     @WrapOperation(method = "getTickDelta", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;getFrameTime()F"))
     private static float wrapPartialTick(Minecraft instance, Operation<Float> original) {
-        var entity = (Entity) emfEntity();
-        if (entity == null) return original.call(instance);
+        if (!(emfEntity() instanceof Entity entity)) return original.call(instance);
 
         var mc = Minecraft.getInstance();
         var tickRateManager = TickRateHandler.getTickRateManager(mc.level);
