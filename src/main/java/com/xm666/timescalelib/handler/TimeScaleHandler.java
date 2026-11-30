@@ -17,8 +17,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 @EventBusSubscriber(modid = TimeScaleLib.MODID)
 public class TimeScaleHandler {
-    public static ScalableTimer.Client clientTimer;
-    public static ScalableTimer.Server serverTimer;
+    public static ScalableTimer.Client clientTimer = new ScalableTimer.Client();
+    public static ScalableTimer.Dummy serverTimer = new ScalableTimer.Dummy();
     public static boolean scaleRunNormally = false;
     public static boolean disableRunNormally = false;
     public static boolean scalePartialTick = false;
@@ -35,15 +35,11 @@ public class TimeScaleHandler {
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Pre event) {
-        if (clientTimer == null) return;
-
         clientTimer.tick();
     }
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Pre event) {
-        if (serverTimer == null) return;
-
         serverTimer.tick();
     }
 
