@@ -39,14 +39,14 @@ public class TimeScaleHandler {
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.START || clientTimer == null) return;
+        if (event.phase != TickEvent.Phase.START) return;
 
         clientTimer.tick();
     }
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.START || serverTimer == null) return;
+        if (event.phase != TickEvent.Phase.START) return;
 
         serverTimer.tick();
     }

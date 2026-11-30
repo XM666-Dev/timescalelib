@@ -86,7 +86,7 @@ public class TickRateHandler {
     }
 
     private static float modifyPartialTick(float original) {
-        if (!TimeScaleHandler.scalePartialTick || TimeScaleHandler.clientTimer == null) return original;
+        if (!TimeScaleHandler.scalePartialTick) return original;
 
         var sequentialTick = TimeScaleHandler.clientTimer.getDeltaTickSequential();
         var scale = Math.min(TimeScaleHandler.clientTimer.getScale(), 1.0F - sequentialTick);
