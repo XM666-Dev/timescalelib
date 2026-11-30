@@ -18,14 +18,14 @@ public class AsyncParticleMixin {
     private static class AsyncTickBehaviorMixin {
         @WrapMethod(method = "preTick")
         private void wrapPreTick(boolean isTailTick, Operation<Void> original) {
-            if (TimeScaleHandler.clientTimer == null || !TimeScaleHandler.clientTimer.runsTicking()) return;
+            if (!TimeScaleHandler.clientTimer.runsTicking()) return;
 
             original.call(isTailTick);
         }
 
         @WrapMethod(method = "postTick")
         private void wrapPostTick(Operation<Void> original) {
-            if (TimeScaleHandler.clientTimer == null || !TimeScaleHandler.clientTimer.runsTicking()) return;
+            if (!TimeScaleHandler.clientTimer.runsTicking()) return;
 
             original.call();
         }

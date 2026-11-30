@@ -99,7 +99,14 @@ public abstract class ScalableTimer {
         }
     }
 
-    public static class Server extends ScalableTimer {
+    public static class Dummy extends ScalableTimer {
+        @Override
+        public int getTickCount() {
+            return 0;
+        }
+    }
+
+    public static class Server extends Dummy {
         private final MinecraftServer server;
 
         public Server(MinecraftServer server) {

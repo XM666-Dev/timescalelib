@@ -21,8 +21,8 @@ import java.util.function.Supplier;
 
 @Mod.EventBusSubscriber(modid = TimeScaleLib.MODID)
 public class TimeScaleHandler {
-    public static ScalableTimer.Client clientTimer;
-    public static ScalableTimer.Server serverTimer;
+    public static ScalableTimer.Client clientTimer = new ScalableTimer.Client();
+    public static ScalableTimer.Dummy serverTimer = new ScalableTimer.Dummy();
     public static boolean scaleRunNormally = false;
     public static boolean disableRunNormally = false;
     public static boolean scalePartialTick = false;
