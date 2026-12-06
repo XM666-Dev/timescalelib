@@ -172,6 +172,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:asyncparticles-1215753:9256626")
     compileOnly fg.deobf("curse.maven:ragdollified-1417732:9437444")
     compileOnly fg.deobf("curse.maven:zarith-1720181:9284417")
+    compileOnly fg.deobf("curse.maven:shatterbyte-lib-916747:9588804")
 }
 
 mixin {

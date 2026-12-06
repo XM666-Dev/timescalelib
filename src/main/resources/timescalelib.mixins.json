@@ -7,6 +7,7 @@
   "mixins": [
     "leawind_third_person.CameraUpdateMixin$MinecraftCameraPivotIntegrationMixin",
     "leawind_third_person.CameraUpdateMixin$ThirdPersonPerspectiveMixin",
+    "octolib.TrailRenderMixin",
     "timescalelib.TickMixin$LevelMixin",
     "timescalelib.TickMixin$LivingEntityMixin",
     "timescalelib.TickMixin$ServerChunkCacheMixin",
