@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.xm666.timescalelib.handler.TimeScaleHandler;
 import com.xm666.timescalelib.handler.WrapHandler;
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -28,10 +27,8 @@ public class TickDeltaMixin {
     private static float wrapPartialTick(DeltaTracker.Timer instance, boolean runsNormally, Operation<Float> original) {
         if (!(emfEntity() instanceof Entity entity)) return original.call(instance, runsNormally);
 
-        var mc = Minecraft.getInstance();
-        var tickRateManager = mc.level.tickRateManager();
-        var entityRunsNormally = !tickRateManager.isEntityFrozen(entity);
-        return TimeScaleHandler.isEntityScalableFrozen(entity)
+        var entityRunsNormally = !TimeScaleHandler.isEntityOriginalFrozen(entity);
+        return TimeScaleHandler.isEntityEnforceableFrozen(entity)
                 ? WrapHandler.callScaled(original, instance, entityRunsNormally)
                 : original.call(instance, entityRunsNormally);
     }
