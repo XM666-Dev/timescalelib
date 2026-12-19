@@ -27,10 +27,8 @@ public class TickDeltaMixin {
     private static float wrapPartialTick(Minecraft instance, Operation<Float> original) {
         if (!(emfEntity() instanceof Entity entity)) return original.call(instance);
 
-        var mc = Minecraft.getInstance();
-        var tickRateManager = TickRateHandler.getTickRateManager(mc.level);
-        var entityRunsNormally = !tickRateManager.isEntityFrozen(entity);
-        return TimeScaleHandler.isEntityScalableFrozen(entity)
+        var entityRunsNormally = !TimeScaleHandler.isEntityOriginalFrozen(entity);
+        return TimeScaleHandler.isEntityEnforceableFrozen(entity)
                 ? TimeScaleHandler.getScalablePartialTick(entityRunsNormally)
                 : original.call(instance);
     }
