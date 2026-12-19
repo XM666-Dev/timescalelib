@@ -3,7 +3,6 @@ package com.xm666.timescalelib.mixin.entity_model_features;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.xm666.timescalelib.handler.TimeScaleHandler;
-import com.xm666.timescalelib.tickrate.TickRateHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
