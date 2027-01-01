@@ -166,8 +166,12 @@ dependencies {
     compileOnly fg.deobf("curse.maven:entity-model-features-844662:8909423")
     compileOnly fg.deobf("curse.maven:entity-texture-features-fabric-568563:8908928")
     compileOnly fg.deobf("curse.maven:epic-fight-mod-405076:8049910")
-    compileOnly fg.deobf("curse.maven:leawind-third-person-930880:8602826")
-    compileOnly fg.deobf("curse.maven:perspective-api-1575322:8595558")
+    implementation fg.deobf("curse.maven:leawind-third-person-930880:8602826")
+    implementation fg.deobf("curse.maven:perspective-api-1575322:8595558")
+    // fg.deobf would resolve both versions together. The v2 hooks only reference mod-defined members.
+    compileOnly files(configurations.detachedConfiguration(
+            create("curse.maven:leawind-third-person-930880:10717693") { transitive = false }
+    ))
     compileOnly fg.deobf("curse.maven:geckolib-388172:8285794")
     compileOnly fg.deobf("curse.maven:asyncparticles-1215753:9256626")
     compileOnly fg.deobf("curse.maven:ragdollified-1417732:9437444")

@@ -12,6 +12,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.NetworkEvent;
@@ -37,7 +38,7 @@ public class TimeScaleHandler {
         serverTimer = new ScalableTimer.Server(event.getServer());
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.START) return;
 
@@ -129,5 +130,12 @@ public class TimeScaleHandler {
         TimeScaleHandler.scalePartialTick = false;
 
         return partialTick;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public static float getEnforceablePartialTick(Entity entity, float original) {
+        return isEntityEnforceableFrozen(entity)
+                ? getScalablePartialTick(!isEntityOriginalFrozen(entity))
+                : original;
     }
 }
