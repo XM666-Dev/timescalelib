@@ -168,7 +168,6 @@ dependencies {
     compileOnly fg.deobf("curse.maven:epic-fight-mod-405076:8049910")
     implementation fg.deobf("curse.maven:leawind-third-person-930880:8602826")
     implementation fg.deobf("curse.maven:perspective-api-1575322:8595558")
-    // fg.deobf would resolve both versions together. The v2 hooks only reference mod-defined members.
     compileOnly files(configurations.detachedConfiguration(
             create("curse.maven:leawind-third-person-930880:10717693") { transitive = false }
     ))
