@@ -6,6 +6,7 @@ import com.xm666.timescalelib.network.RemoveScalePayload;
 import com.xm666.timescalelib.timer.ScalableTimer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -33,7 +34,7 @@ public class TimeScaleHandler {
         serverTimer = new ScalableTimer.Server(event.getServer());
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClientTick(ClientTickEvent.Pre event) {
         clientTimer.tick();
     }
@@ -117,5 +118,11 @@ public class TimeScaleHandler {
         TimeScaleHandler.scalePartialTick = false;
 
         return partialTick;
+    }
+
+    public static float getEnforceablePartialTick(Entity entity, float original) {
+        return isEntityEnforceableFrozen(entity)
+                ? getScalablePartialTick(!isEntityOriginalFrozen(entity))
+                : original;
     }
 }

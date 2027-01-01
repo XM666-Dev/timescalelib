@@ -13,9 +13,11 @@ import io.github.leawind.thirdperson.internal.logic.base.pivot.MinecraftCameraPi
 import net.minecraft.world.entity.Entity;
 import org.joml.Vector3dc;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 
-public class CameraUpdateMixin {
+public class CameraUpdateV3Mixin {
+    @Pseudo
     @Mixin(ThirdPersonPerspective.class)
     private static class ThirdPersonPerspectiveMixin {
         @WrapOperation(method = "computeCameraState", at = @At(value = "INVOKE", target = "Lio/github/leawind/perspectiveapi/api/PerspectiveContext;partialTicks()F"))
@@ -26,10 +28,11 @@ public class CameraUpdateMixin {
         }
     }
 
+    @Pseudo
     @Mixin(MinecraftCameraPivotIntegration.class)
     private static class MinecraftCameraPivotIntegrationMixin {
         @WrapWithCondition(method = "onClientTick", at = @At(value = "INVOKE", target = "Lio/github/leawind/thirdperson/internal/logic/base/pivot/CameraPivotTracker;updateTick(Lorg/joml/Vector3dc;DLio/github/leawind/thirdperson/internal/logic/base/pivot/CameraPivotSmoothing;)Ljava/util/Optional;"))
-        private static boolean wrapUpdateTick(CameraPivotTracker instance, Vector3dc target, double deltaSeconds, CameraPivotSmoothing smoothing, @Local(name = "entity") Entity entity) {
+        private static boolean wrapUpdateTick(CameraPivotTracker tracker, Vector3dc target, double deltaSeconds, CameraPivotSmoothing smoothing, @Local(name = "entity") Entity entity) {
             return TimeScaleHandler.clientTimer.runsTravelling(entity);
         }
     }

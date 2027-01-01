@@ -153,8 +153,11 @@ dependencies {
     compileOnly "curse.maven:entity-model-features-844662:8909425"
     compileOnly "curse.maven:entity-texture-features-fabric-568563:8908931"
     compileOnly "curse.maven:epic-fight-mod-405076:8175609"
-    compileOnly "curse.maven:leawind-third-person-930880:8602835"
-    compileOnly "curse.maven:perspective-api-1575322:8595570"
+    implementation "curse.maven:leawind-third-person-930880:8602835"
+    implementation "curse.maven:perspective-api-1575322:8595570"
+    compileOnly files(configurations.detachedConfiguration(
+            create("curse.maven:leawind-third-person-930880:10717702") { transitive = false }
+    ))
     compileOnly "curse.maven:asyncparticles-1215753:9488982"
     compileOnly "curse.maven:ragdollified-1417732:9437499"
     compileOnly "curse.maven:zarith-1720181:9290842"
